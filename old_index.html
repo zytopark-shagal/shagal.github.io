@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>집수리인 - 당신의 공간을 아름답게</title>
+    <style>
+        /* 기본 스타일 - 따뜻하고 신뢰감 있는 색상으로 변경 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: #4a4a4a;
+            overflow-x: hidden;
+            background-color: #fffaf5;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        ul, ol {
+            list-style: none;
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #b86b3d; /* 따뜻한 브라운 컬러 */
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.2rem;
+            color: #666;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: #e67e22; /* 따뜻한 오렌지 컬러 */
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #d35400; /* 더 진한 오렌지 */
+        }
+        
+        /* 헤더 스타일 */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #b86b3d; /* 따뜻한 브라운 컬러 */
+        }
+        
+        .logo span {
+            color: #e67e22; /* 따뜻한 오렌지 컬러 */
+        }
+        
+        .nav-links {
+            display: flex;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #e67e22; /* 따뜻한 오렌지 컬러 */
+        }
+        
+        /* 히어로 섹션 스타일 */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('/api/placeholder/1200/800') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            margin-top: 0;
+            padding-top: 60px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+        }
+        
+        /* 서비스 섹션 스타일 */
+        .services {
+            background-color: #fff8ee; /* 따뜻한 배경색 */
+        }
+        
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(184, 107, 61, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .service-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .service-content {
+            padding: 25px;
+        }
+        
+        .service-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #b86b3d; /* 따뜻한 브라운 컬러 */
+        }
+        
+        .service-desc {
+            margin-bottom: 15px;
+            color: #666;
+        }
+        
+        /* 프로세스 섹션 스타일 */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .process-card {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 12px;
+            background-color: white;
+            box-shadow: 0 5px 15px rgba(184, 107, 61, 0.1);
+        }
+        
+        .process-icon {
+            width: 60px;
+            height: 60px;
+            line-height: 60px;
+            background-color: #e67e22; /* 따뜻한 오렌지 컬러 */
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+        }
+        
+        .process-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #b86b3d; /* 따뜻한 브라운 컬러 */
+        }
+        
+        /* 포트폴리오 섹션 스타일 */
+        .portfolio {
+            background-color: #fff8ee; /* 따뜻한 배경색 */
+        }
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .portfolio-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(184, 107, 61, 0.1);
+        }
+        
+        .portfolio-img {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.3s;
+        }
+        
+        .portfolio-item:hover .portfolio-img {
+            transform: scale(1.05);
+        }
+        
+        .portfolio-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(184, 107, 61, 0.9));
+            color: white;
+        }
+        
+        .portfolio-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        /* 후기 섹션 스타일 */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(184, 107, 61, 0.1);
+        }
+        
+        .testimonial-text {
+            margin-bottom: 20px;
+            font-style: italic;
+            color: #555;
+            position: relative;
+            padding: 0 15px;
+        }
+        
+        .testimonial-text:before,
+        .testimonial-text:after {
+            content: '"';
+            font-size: 1.5rem;
+            color: #e67e22; /* 따뜻한 오렌지 컬러 */
+            position: absolute;
+        }
+        
+        .testimonial-text:before {
+            left: 0;
+            top: 0;
+        }
+        
+        .testimonial-text:after {
+            right: 0;
+            bottom: 0;
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+            color: #b86b3d; /* 따뜻한 브라운 컬러 */
+        }
+        
+        .testimonial-location {
+            font-size: 0.9rem;
+            color: #777;
+        }
+        
+        /* FAQ 섹션 스타일 */
+        .faq {
+            background-color: #fff8ee; /* 따뜻한 배경색 */
+        }
+        
+        .faq-item {
+            margin-bottom: 20px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(184, 107, 61, 0.1);
+        }
+        
+        .faq-question {
+            padding: 20px;
+            background-color: white;
+            font-weight: 600;
+            cursor: pointer;
+            position: relative;
+            color: #b86b3d; /* 따뜻한 브라운 컬러 */
+        }
+        
+        .faq-question::after {
+            content: "+";
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: #e67e22; /* 따뜻한 오렌지 컬러 */
+        }
+        
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s, padding 0.3s;
+            background-color: #fff8ee; /* 따뜻한 배경색 */
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 20px;
+            max-height: 200px;
+        }
+        
+        .faq-item.active .faq-question::after {
+            content: "-";
+        }
+        
+        /* 블로그 섹션 스타일 */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .blog-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(184, 107, 61, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .blog-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .blog-content {
+            padding: 25px;
+        }
+        
+        .blog-date {
+            font-size: 0.9rem;
+            color: #e67e22; /* 따뜻한 오렌지 컬러 */
+            margin-bottom: 10px;
+        }
+        
+        .blog-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #b86b3d; /* 따뜻한 브라운 컬러 */
+        }
+        
+        .blog-desc {
+            margin-bottom: 15px;
+            color: #666;
+        }
+        
+        /* 연락처 섹션 스타일 */
+        .contact {
+            background-color: #b86b3d; /* 따뜻한 브라운 컬러 */
+            color: white;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .contact-info {
+            margin-bottom: 30px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .contact-icon {
+            margin-right: 15px;
+            font-size: 1.5rem;
+            color: #ffe6cc; /* 밝은 오렌지 컬러 */
+        }
+        
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: none;
+            border-radius: 8px;
+        }
+        
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .contact-form .btn {
+            background-color: #ffe6cc; /* 밝은 오렌지 컬러 */
+            color: #b86b3d; /* 따뜻한 브라운 컬러 */
+            font-weight: 600;
+        }
+        
+        .contact-form .btn:hover {
+            background-color: white;
+        }
+        
+        /* 푸터 스타일 */
+        footer {
+            background-color: #8c5130; /* 진한 브라운 컬러 */
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links li {
+            margin: 0 15px;
+        }
+        
+        .footer-links a:hover {
+            text-decoration: underline;
+            color: #ffe6cc; /* 밝은 오렌지 컬러 */
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .social-link {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: #ffe6cc; /* 밝은 오렌지 컬러 */
+            color: #8c5130; /* 진한 브라운 컬러 */
+            border-radius: 50%;
+            margin: 0 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+        
+        .social-link:hover {
+            background-color: white;
+            transform: scale(1.1);
+        }
+        
+        /* 전문 서비스 섹션 스타일 - 추가된 부분 */
+        .special-services {
+            padding: 80px 0;
+            background-color: #fffaf5;
+        }
+        
+        .special-services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .special-service-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(184, 107, 61, 0.1);
+            transition: all 0.3s;
+        }
+        
+        .special-service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(184, 107, 61, 0.2);
+        }
+        
+        .special-service-img {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .special-service-content {
+            padding: 25px;
+        }
+        
+        .special-service-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #b86b3d; /* 따뜻한 브라운 컬러 */
+        }
+        
+        .special-service-desc {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .special-service-features {
+            margin-bottom: 20px;
+        }
+        
+        .special-service-feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .feature-icon {
+            color: #e67e22; /* 따뜻한 오렌지 컬러 */
+            margin-right: 10px;
+        }
+        
+        /* 반응형 스타일 */
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .navbar {
+                flex-direction: column;
+                padding: 15px 0;
+            }
+            
+            .nav-links {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-links li {
+                margin: 5px 10px;
+            }
+            
+            .special-services-grid,
+            .service-grid,
+            .portfolio-grid,
+            .testimonials-grid,
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* 애니메이션 효과 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- 헤더 -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">집수리<span>인</span></div>
+                <ul class="nav-links">
+                    <li><a href="#home">홈</a></li>
+                    <li><a href="#services">서비스</a></li>
+                    <li><a href="#special-services">전문시공</a></li>
+                    <li><a href="#process">작업과정</a></li>
+                    <li><a href="#portfolio">포트폴리오</a></li>
+                    <li><a href="#testimonials">고객후기</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#contact">문의하기</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 히어로 섹션 -->
+    <section id="home" class="hero section">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">당신의 공간을 아름답게</h1>
+                <p class="hero-subtitle">정성과 신뢰로 10년 이상의 경력을 가진 전문 집수리인이 함께합니다</p>
+                <a href="#contact" class="btn">무료 상담 받기</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 서비스 섹션 -->
+    <section id="services" class="services section">
+        <div class="container">
+            <h2 class="section-title">서비스</h2>
+            <p class="section-subtitle">고객님의 소중한 공간을 위한 다양한 서비스를 제공합니다</p>
+            
+            <div class="service-grid">
+                <div class="service-card fade-in">
+                    <div class="service-img" style="background-image: url('/api/placeholder/500/300');"></div>
+                    <div class="service-content">
+                        <h3 class="service-title">종합 리모델링</h3>
+                        <p class="service-desc">주방, 욕실, 거실 등 공간 전체의 변화를 원하신다면 종합 리모델링 서비스를 이용해보세요.</p>
+                        <a href="#contact" class="btn">상담 신청</a>
+                    </div>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <div class="service-img" style="background-image: url('/api/placeholder/500/300');"></div>
+                    <div class="service-content">
+                        <h3 class="service-title">부분 수리</h3>
+                        <p class="service-desc">도배, 장판, 타일 작업 등 부분적인 수리가 필요하신 경우 경제적인 비용으로 해결해드립니다.</p>
+                        <a href="#contact" class="btn">상담 신청</a>
+                    </div>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <div class="service-img" style="background-image: url('/api/placeholder/500/300');"></div>
+                    <div class="service-content">
+                        <h3 class="service-title">인테리어 컨설팅</h3>
+                        <p class="service-desc">어떤 스타일이 좋을지 고민이신가요? 전문가의 시선으로 최적의 인테리어 솔루션을 제안해드립니다.</p>
+                        <a href="#contact" class="btn">상담 신청</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 전문 서비스 섹션 (신규 추가) -->
+    <section id="special-services" class="special-services section">
+        <div class="container">
+            <h2 class="section-title">전문 시공 서비스</h2>
+            <p class="section-subtitle">고품질 자재와 전문 기술로 완벽한 시공을 약속합니다</p>
+            
+            <div class="special-services-grid">
+                <div class="special-service-card fade-in">
+                    <div class="special-service-img" style="background-image: url('/api/placeholder/500/350');"></div>
+                    <div class="special-service-content">
+                        <h3 class="special-service-title">도배 시공</h3>
+                        <p class="special-service-desc">고급 벽지 시공으로 공간의 분위기를 완전히 바꿔드립니다. 10년 이상의 도배 전문 기술로 완벽한 마감을 선사합니다.</p>
+                        <div class="special-service-features">
+                            <div class="special-service-feature">
+                                <span class="feature-icon">✓</span>
+                                <span>친환경 벽지 자재 사용</span>
+                            </div>
+                            <div class="special-service-feature">
+                                <span class="feature-icon">✓</span>
+                                <span>무봉투 시공으로 깔끔한 마감</span>
+                            </div>
+                            <div class="special-service-feature">
+                                <span class="feature-icon">✓</span>
+                                <span>곰팡이 방지 처리</span>
+                            </div>
+                        </div>
+                        <a href="#contact" class="btn">상담 신청</a>
+                    </div>
+                </div>
+                
+                <div class="special-service-card fade-in">
+                    <div class="special-service-img" style="background-image: url('/api/placeholder/500/350');"></div>
+                    <div class="special-service-content">
+                        <h3 class="special-service-title">필름 작업</h3>
+                        <p class="special-service-desc">문, 창문, 가구 등에 고급 필름을 시공하여 새것처럼 변신시켜 드립니다. 비용 효율적인 공간 변화를 원하신다면 추천합니다.</p>
+                        <div class="special-service-features">
+                            <div class="special-service-feature">
+                                <span class="feature-icon">✓</span>
+                                <span>LG, 3M 등 고품질 필름 사용</span>
+                            </div>
+                            <div class="special-service-feature">
+                                <span class="feature-icon">✓</span>
+                                <span>다양한 패턴과 질감 선택 가능</span>
+                            </div>
+                            <div class="special-service-feature">
+                                <span class="feature-icon">✓</span>
+                                <span>기포 없는 완벽한 시공</span>
+                            </div>
+                        </div>
+                        <a href="#contact" class="btn">상담 신청</a>
+                    </div>
+                </div>
+                
+                <div class="special-service-card fade-in">
+                    <div class="special-service-img" style="background-image: url('/api/placeholder/500/350');"></div>
+                    <div class="special-service-content">
+                        <h3 class="special-service-title">타일 작업</h3>
+                        <p class="special-service-desc">주방, 욕실 등의 공간에 고급 타일 시공으로 내구성과 미관을 모두 잡아드립니다. 정교한 타일 커팅과 시공 기술을 보유하고 있습니다.</p>
+                        <div class="special-service-features">
+                            <div class="special-service-feature">
+                                <span class="feature-icon">✓</span>
+                                <span>수입 및 국산 고급 타일 사용</span>
+                            </div>
+                            <div class="special-service-feature">
+                                <span class="feature-icon">✓</span>
+                                <span>방수 처리 및 줄눈 마감</span>
+                            </div>
+                            <div class="special-service-feature">
+                                <span class="feature-icon">✓</span>
+                                <span>고급 시공 기법으로 내구성 강화</span>
+                            </div>
+                        </div>
+                        <a href="#contact" class="btn">상담 신청</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 작업과정 섹션 -->
+    <section id="process" class="process section">
+        <div class="container">
+            <h2 class="section-title">작업 과정</h2>
+            <p class="section-subtitle">처음부터 끝까지 체계적이고 투명한 프로세스로 진행됩니다</p>
+            
+            <div class="process-grid">
+                <div class="process-card fade-in">
+                    <div class="process-icon">1</div>
+                    <h3 class="process-title">무료 상담 및 견적</h3>
+                    <p>현장 방문을 통해 정확한 상황을 파악하고 최적의 솔루션과 견적을 무료로 제공해 드립니다.</p>
+                </div>
+                
+                <div class="process-card fade-in">
+                    <div class="process-icon">2</div>
+                    <h3 class="process-title">맞춤형 계획 수립</h3>
+                    <p>고객님의 예산과 일정에 맞는 세부 작업 계획을 수립하고 자재 선택을 도와드립니다.</p>
+                </div>
+                
+                <div class="process-card fade-in">
+                    <div class="process-icon">3</div>
+                    <h3 class="process-title">전문적인 시공</h3>
+                    <p>숙련된 기술과 
+			    </div>
+			 </div>
+		 </div>
+	</section>
+	
+</body>
+</html>
+ 

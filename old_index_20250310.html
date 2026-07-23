@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>따뜻한 리모델링 서비스</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Noto Sans KR', sans-serif;
+            color: #4A3C31;
+            background-color: #FDF8F2;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            background-color: #FFF8E8;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-sizing: border-box;
+        }
+        .logo img {
+            height: 60px;
+            width: auto;
+            display: block;
+        }
+        .nav {
+            display: flex;
+            align-items: center;
+            margin-right: 30px;
+        }
+        .nav a {
+            margin-left: 40px;
+            text-decoration: none;
+            color: #6B5746;
+            font-size: 20px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav a:hover {
+            color: #E68A2E;
+        }
+        .main-image {
+            width: 100%;
+            height: 600px;
+            background: url('main-image.jpg') no-repeat center/cover;
+            margin-top: 80px;
+            position: relative;
+        }
+        .main-image::after {
+            content: "따뜻한 공간을 만드는 시작";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #FFF;
+            font-size: 38px;
+            font-weight: bold;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.3);
+        }
+        .services {
+            padding: 80px 50px;
+            text-align: center;
+            background-color: #FDF8F2;
+        }
+        .services h2 {
+            font-size: 34px;
+            margin-bottom: 50px;
+            color: #E68A2E;
+            font-weight: 600;
+        }
+        .service-items {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .service-item {
+            width: 300px;
+            padding: 25px;
+            background: #FFF8E8;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        .service-item:hover {
+            transform: translateY(-5px);
+        }
+        .service-item h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #6B5746;
+        }
+        .service-item p {
+            font-size: 16px;
+            color: #8A7A6B;
+            line-height: 1.6;
+        }
+        .process {
+            padding: 80px 50px;
+            text-align: center;
+            background-color: #F8EFE4;
+        }
+        .process h2 {
+            font-size: 34px;
+            margin-bottom: 50px;
+            color: #E68A2E;
+            font-weight: 600;
+        }
+        .rolling-container {
+            position: relative;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+        .rolling-images {
+            white-space: nowrap;
+            width: calc(300px * 8);
+            transition: transform 0.5s ease;
+            display: inline-block;
+        }
+        .rolling-images img {
+            width: 280px;
+            height: 180px;
+            object-fit: cover;
+            margin-right: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            cursor: pointer;
+        }
+        @media (max-width: 1200px) {
+            .rolling-container {
+                max-width: 100%;
+            }
+        }
+        .arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-size: 20px;
+            z-index: 10;
+            border-radius: 50%;
+        }
+        .left-arrow {
+            left: 10px;
+        }
+        .right-arrow {
+            right: 10px;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            max-width: 90%;
+            max-height: 80vh;
+            margin: auto;
+            display: block;
+        }
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        /* 푸터 */
+        .footer {
+            padding: 40px 50px;
+            background-color: #6B5746;
+            color: #FFF8E8;
+            font-size: 14px;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .footer-info {
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        .footer-info a {
+            color: #FFF8E8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-info a:hover {
+            color: #E68A2E;
+        }
+        .copyright {
+            margin: 0;
+            font-size: 12px;
+            color: #D3CBB8;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <img src="/image/logo.png" alt="로고">
+        </div>
+        <div class="nav">
+            <a href="#home">홈</a>
+            <a href="#services">서비스</a>
+            <a href="#process">작업과정</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contact">문의하기</a>
+        </div>
+    </div>
+    <div class="main-image" id="home"></div>
+    <div class="services" id="services">
+        <h2>서비스 소개</h2>
+        <div class="service-items">
+            <div class="service-item">
+                <h3>종합리모델링</h3>
+                <p>당신의 공간을 전체적으로 새롭게 디자인하고 시공하여 따뜻한 집을 완성합니다.</p>
+            </div>
+            <div class="service-item">
+                <h3>부분수리</h3>
+                <p>작은 부분도 세심하게 보수하여 편안한 생활을 지원합니다.</p>
+            </div>
+            <div class="service-item">
+                <h3>인테리어컨설팅</h3>
+                <p>전문가와 함께 믿고 맡길 수 있는 공간 설계를 제안합니다.</p>
+            </div>
+        </div>
+    </div>
+    <div class="process" id="process">
+        <h2>작업 과정 소개</h2>
+        <div class="rolling-container">
+            <button class="arrow left-arrow"><</button>
+            <div class="rolling-images">
+                <img src="/image/papering.jpg" alt="도배시공">
+                <img src="/image/film.jpg" alt="필름작업">
+                <img src="/image/tile.jpg" alt="타일작업">
+                <img src="/image/Gangmaru.jpg" alt="강마루작업">
+                <img src="/image/papering2.jpg" alt="도배시공">
+                <img src="/image/film2.jpg" alt="필름작업">
+                <img src="/image/tile2.jpg" alt="타일작업">
+                <img src="/image/Gangmaru2.jpg" alt="강마루작업">
+            </div>
+            <button class="arrow right-arrow">></button>
+        </div>
+        <div class="modal" id="imageModal">
+            <span class="close-modal">×</span>
+            <img class="modal-content" id="modalImage">
+        </div>
+    </div>
+    <div class="footer" id="contact">
+        <div class="footer-content">
+            <div class="footer-info">
+                상호명: 집수리인 | 대표자: 이경숙 | 대표전화: <a href="tel:010-3497-5670">010-3497-5670</a> | 대표이메일: <a href="mailto:housemaestro@naver.com">housemaestro@naver.com</a><br>
+                사업자등록번호: 511-59-00769 | 사업자 주소: 경기도 용인시 기흥구 사은로126번길 8, 주상가동 2층 202호 (보라동, 민속마을 쌍용아파트)<br>                
+            </div>
+            <p class="copyright">Copyright 2025. 집수리인. All Rights Reserved.</p>
+        </div>
+    </div>
+
+    <script>
+        const rollingImages = document.querySelector('.rolling-images');
+        const images = rollingImages.querySelectorAll('img');
+        const imageWidth = 280 + 20;
+        let currentPosition = 0;
+        const visibleImages = 4;
+        const totalImages = images.length;
+        const maxPosition = -(totalImages - visibleImages) * imageWidth;
+
+        document.querySelector('.left-arrow').addEventListener('click', () => {
+            if (currentPosition < 0) {
+                currentPosition += imageWidth;
+                rollingImages.style.transform = `translateX(${currentPosition}px)`;
+            }
+        });
+
+        document.querySelector('.right-arrow').addEventListener('click', () => {
+            if (currentPosition > maxPosition) {
+                currentPosition -= imageWidth;
+                rollingImages.style.transform = `translateX(${currentPosition}px)`;
+            }
+        });
+
+        const modal = document.getElementById('imageModal');
+        const modalImage = document.getElementById('modalImage');
+        const closeModal = document.querySelector('.close-modal');
+
+        images.forEach(img => {
+            img.addEventListener('click', () => {
+                modal.style.display = 'flex';
+                modalImage.src = img.src;
+            });
+        });
+
+        closeModal.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
