@@ -46,6 +46,15 @@ $body    = (string)($input['body'] ?? '');
 $cc      = trim((string)($input['cc'] ?? ''));
 $isHtml  = !empty($input['html']);
 
+// 본문을 일반 텍스트 필드 대신 파일 업로드(body_file)로 보낸 클라이언트 지원
+// (Windows cmd에서 콘솔 입력값을 커맨드라인 인자로 안전하게 넘기기 까다로워 send-mail.bat이 사용)
+if ($body === '' && !empty($_FILES['body_file']) && $_FILES['body_file']['error'] === UPLOAD_ERR_OK) {
+    $bodyFilePath = $_FILES['body_file']['tmp_name'];
+    if (is_uploaded_file($bodyFilePath)) {
+        $body = (string)file_get_contents($bodyFilePath);
+    }
+}
+
 if ($to === '' || $subject === '' || $body === '') {
     respond(400, false, 'to, subject, body는 필수 항목입니다.');
 }
@@ -91,9 +100,14 @@ if (!empty($_FILES['attachments'])) {
             respond(400, false, '유효하지 않은 업로드 요청입니다.');
         }
         $originalName = $_FILES['attachments']['name'][$i];
-        $ext = strtolower(pathinfo($originalName, PATHINFO_EXTENSION));
-        if (in_array($ext, $blockedExtensions, true)) {
-            respond(400, false, "Gmail에서 차단하는 첨부파일 형식(.$ext)입니다: $originalName. zip으로 압축해서 다시 시도해보세요.");
+        // 이중 확장자 우회(예: invoice.exe.jpg) 방지를 위해 파일명의 모든 확장자 토큰을 검사
+        $nameParts = explode('.', $originalName);
+        array_shift($nameParts);
+        foreach ($nameParts as $part) {
+            $part = strtolower($part);
+            if (in_array($part, $blockedExtensions, true)) {
+                respond(400, false, "Gmail에서 차단하는 첨부파일 형식(.$part)입니다: $originalName. zip으로 압축해서 다시 시도해보세요.");
+            }
         }
         $totalBytes += (int)$_FILES['attachments']['size'][$i];
         if ($totalBytes > $maxTotalBytes) {
@@ -140,9 +154,6 @@ try {
     $mail->isHTML($isHtml);
     $mail->Subject = $subject;
     $mail->Body    = $body;
-    if (!$isHtml) {
-        $mail->AltBody = $body;
-    }
 
     foreach ($attachments as $att) {
         $mail->addAttachment($att['path'], $att['name']);

@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once '/home/shagal/mail-api/session_init.php';
 require_once '/home/shagal/www/otp-data/totp.php';
 
 $appId = 'mail-api';

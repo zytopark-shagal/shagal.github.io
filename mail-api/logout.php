@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-session_start();
+require_once '/home/shagal/mail-api/session_init.php';
 $_SESSION = [];
 session_destroy();
 header('Location: login.php');

@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once '/home/shagal/mail-api/session_init.php';
 if (empty($_SESSION['enroll_gate_passed'])) {
     header('Location: enroll-gate.php');
     exit;
