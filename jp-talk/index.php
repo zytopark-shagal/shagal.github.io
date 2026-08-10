@@ -13,7 +13,7 @@ $apps = [
         'tagline' => '일본어 회화 학습 앱 (디버그 빌드)',
         'file' => '/home/shagal/www/protected/jp-talk-study.apk',
         'download_name' => 'jp-talk-study.apk',
-        'build' => '2026-07-18 (답변 입력 키보드 기본, 대화 난이도 초급/중급/고급 설정 추가)',
+        'build' => '2026-07-30 (레벨별 진도고정·고급난이도 재정의·화면이탈 시 음성인식/AI요청 취소 버그 수정)',
     ],
     'bible-app' => [
         'icon' => '📖',
@@ -21,7 +21,7 @@ $apps = [
         'tagline' => '오프라인 성경 + 찬송가 앱 (디버그 빌드)',
         'file' => '/home/shagal/www/protected/bible-app.apk',
         'download_name' => 'my_bible.apk',
-        'build' => '2026-07-21 (TTS 장 전환, 하단 장 이동 버튼)',
+        'build' => '2026-08-03 (영어/일본어 TTS 낭독 + 성경 언어 선택, 구약/신약·장 목록 다국어 표시)',
     ],
 ];
 ?>
